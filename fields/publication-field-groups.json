@@ -1,0 +1,779 @@
+[
+    {
+        "key": "group_570fcfdd995dc",
+        "title": "API Data",
+        "fields": [
+            {
+                "key": "field_69",
+                "label": "DOI",
+                "name": "doi",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Enter the complete DOI, e.g. 10.6084\/m9.figshare.92425",
+                "required": 1,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "formatting": "none",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "readonly": 0,
+                "disabled": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_category",
+                    "operator": "==",
+                    "value": "category:figshare"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [],
+        "active": true,
+        "description": "",
+        "show_in_rest": false,
+        "old_ID": 743
+    },
+    {
+        "key": "group_570fcfdda204c",
+        "title": "Publication",
+        "fields": [
+            {
+                "key": "field_45",
+                "label": "Authors",
+                "name": "authors",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "collapsed": "",
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Add Row",
+                "sub_fields": [
+                    {
+                        "key": "field_570fd01a34dd8",
+                        "label": "author",
+                        "name": "author",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": "",
+                        "readonly": 0,
+                        "disabled": 0,
+                        "parent_repeater": "field_45"
+                    }
+                ],
+                "rows_per_page": 20
+            },
+            {
+                "key": "field_47",
+                "label": "Date (Month)",
+                "name": "date_month",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_48",
+                "label": "Date (Year)",
+                "name": "date_year",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_49",
+                "label": "Category",
+                "name": "category",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "Open Research": "Open Research",
+                    "Refereed Journal Article": "Refereed Journal Articles",
+                    "Conference Presentation": "Conference Presentations",
+                    "Refereed Conference Papers": "Refereed Conference Papers",
+                    "Poster": "Posters",
+                    "Book Chapter": "Book Chapters",
+                    "Book": "Books",
+                    "Periodical": "Periodicals",
+                    "Technical Report": "Technical Report"
+                },
+                "default_value": [],
+                "allow_null": 1,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "ajax": 0,
+                "placeholder": ""
+            },
+            {
+                "key": "field_50",
+                "label": "DOI",
+                "name": "doi",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_51",
+                "label": "arXiv ID",
+                "name": "arxiv_id",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_52",
+                "label": "Submitted?",
+                "name": "submitted",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_53",
+                "label": "Attached Media",
+                "name": "attached_media",
+                "aria-label": "",
+                "type": "file",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "library": "all",
+                "min_size": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_59",
+                "label": "Note",
+                "name": "note",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "tabs": "all",
+                "delay": 0
+            },
+            {
+                "key": "field_72",
+                "label": "Organization",
+                "name": "organization",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Periodical"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_60",
+                "label": "Conference Title",
+                "name": "conference_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Conference Presentation"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Conference Papers"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Poster"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_61",
+                "label": "Conference Organization",
+                "name": "conference_organization",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Conference Presentation"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Conference Papers"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Poster"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_62",
+                "label": "Conference Address",
+                "name": "conference_address",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Conference Presentation"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Poster"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Conference Papers"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_63",
+                "label": "Conference Link",
+                "name": "conference_link",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Conference Presentation"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Poster"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Conference Papers"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_64",
+                "label": "Invited To Conference?",
+                "name": "invited_to_conference",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Conference Presentation"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Poster"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Conference Papers"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_65",
+                "label": "Journal Title",
+                "name": "journal_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Journal Article"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Periodical"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_66",
+                "label": "Journal Volume",
+                "name": "journal_volume",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Journal Article"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Periodical"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_67",
+                "label": "Journal Number",
+                "name": "journal_number",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Journal Article"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Periodical"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_68",
+                "label": "Journal Pages",
+                "name": "journal_pages",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Refereed Journal Article"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_49",
+                            "operator": "==",
+                            "value": "Periodical"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "formatting": "none",
+                "maxlength": "",
+                "readonly": 0,
+                "disabled": 0
+            },
+            {
+                "key": "field_570fd1bc2d955",
+                "label": "external links",
+                "name": "external_links",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "collapsed": "",
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Add Row",
+                "sub_fields": [
+                    {
+                        "key": "field_570fd1c62d956",
+                        "label": "title",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": "",
+                        "readonly": 0,
+                        "disabled": 0,
+                        "parent_repeater": "field_570fd1bc2d955"
+                    },
+                    {
+                        "key": "field_570fd1cb2d957",
+                        "label": "url",
+                        "name": "url",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": "",
+                        "readonly": 0,
+                        "disabled": 0,
+                        "parent_repeater": "field_570fd1bc2d955"
+                    }
+                ],
+                "rows_per_page": 20
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "publication"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "seamless",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    }
+]
