@@ -1,0 +1,55 @@
+[
+    {
+        "key": "group_event_details",
+        "title": "Event details",
+        "fields": [
+            {
+                "key": "field_event_date",
+                "label": "Event date (for sorting)",
+                "name": "event_date",
+                "type": "text",
+                "instructions": "Format YYYY-MM-DD, e.g. 2026-07-14. For multi-day events use the first day. This sets the year grouping and the order within the year on the timeline.",
+                "required": 1,
+                "placeholder": "YYYY-MM-DD"
+            },
+            {
+                "key": "field_event_date_display",
+                "label": "Displayed date",
+                "name": "date_display",
+                "type": "text",
+                "instructions": "Exactly as shown on the timeline, e.g. \"Jan. 22–23\" or \"Feb. 11\".",
+                "required": 1,
+                "placeholder": "Jan. 22–23"
+            },
+            {
+                "key": "field_event_badge",
+                "label": "Badge",
+                "name": "badge",
+                "type": "select",
+                "instructions": "Optional flag shown next to the date. Leave empty for a regular event.",
+                "required": 0,
+                "choices": {
+                    "milestone": "Milestone",
+                    "canceled": "Canceled",
+                    "postponed": "Postponed"
+                },
+                "allow_null": 1,
+                "multiple": 0,
+                "return_format": "value"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "event"
+                }
+            ]
+        ],
+        "position": "normal",
+        "style": "default",
+        "active": true,
+        "description": "Meta fields read by archive-event.php in the barba-2026 theme."
+    }
+]
