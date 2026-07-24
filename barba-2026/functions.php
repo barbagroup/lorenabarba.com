@@ -13,6 +13,11 @@ add_action('after_setup_theme', function () {
 	add_theme_support('html5', ['search-form', 'comment-list', 'gallery', 'caption', 'style', 'script']);
 });
 
+// ---------- Search Console verification ----------
+add_action('wp_head', function () {
+	echo '<meta name="google-site-verification" content="oyh4hmroomHpRJl2AOCykH7gbowKxVMSfw70CiU4Lhk">' . "\n";
+});
+
 // ---------- Assets ----------
 add_action('wp_enqueue_scripts', function () {
 	$ver = wp_get_theme()->get('Version');
