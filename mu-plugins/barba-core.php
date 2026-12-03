@@ -126,27 +126,62 @@ function barba_figshare_article(string $doi_or_id): ?array {
 }
 
 function barba_figshare_fetch(string $id): ?array {
-	$article = barba_figshare_get("https://api.figshare.com/v2/articles/{$id}");
+	$article = barba_figshare_record($id);
 	if (!$article) return null;
+
+	// V3 nests ITBM metadata (title, description, authors, keywords, licence,
+	// related materials) under a "fields" container; V2 keeps them flat at the
+	// top level. Read from "fields" when present, else from the record itself.
+	// Entity attributes (id, doi, url, files) and the Stats API are unchanged
+	// between V2 and V3, per figshare's V3 migration docs (Dec 2026).
+	$fields = (isset($article['fields']) && is_array($article['fields'])) ? $article['fields'] : $article;
+	$pick = fn(string $k, $default = null) => $fields[$k] ?? $article[$k] ?? $default;
 
 	$views = barba_figshare_get("https://stats.figshare.com/total/views/article/{$id}");
 	$dls   = barba_figshare_get("https://stats.figshare.com/total/downloads/article/{$id}");
 
+	// Links: V2 exposes a flat "references" array of URL strings; V3 may instead
+	// carry structured "related_materials". Normalize both to an array of URLs.
+	$links = $pick('references');
+	if (!$links) {
+		$links = [];
+		foreach ((array) $pick('related_materials', []) as $r) {
+			if (is_array($r))       { $u = $r['identifier'] ?? $r['link'] ?? ''; if ($u) $links[] = $u; }
+			elseif (is_string($r))  { $links[] = $r; }
+		}
+	}
+
 	return [
 		'id'              => $id,
-		'title'           => $article['title'] ?? '',
-		'description'     => $article['description'] ?? '',
-		'doi'             => $article['doi'] ?? '',
-		'url_public_html' => $article['url_public_html'] ?? "https://figshare.com/articles/{$id}",
+		'title'           => $pick('title', ''),
+		'description'     => $pick('description', ''),
+		'doi'             => $pick('doi', ''),
+		'url_public_html' => $article['url_public_html'] ?? $pick('url_public_html') ?? "https://figshare.com/articles/{$id}",
 		'files'           => array_map(fn($f) => [
 			'name' => $f['name'] ?? '',
 			'url'  => $f['download_url'] ?? '',
 			'size' => $f['size'] ?? 0,
-		], $article['files'] ?? []),
-		'links'           => $article['references'] ?? [],
+		], $article['files'] ?? $pick('files', [])),
+		'links'           => array_values((array) $links),
 		'views'           => (int) ($views['totals'] ?? 0),
 		'downloads'       => (int) ($dls['totals'] ?? 0),
 	];
+}
+
+/**
+ * Fetch an item/article record, surviving the V2->V3 transition (figshare.com
+ * migrates Nov 30 - Dec 14, 2026; after Dec 14 integrations must use V3).
+ * Tries V3 /items first and accepts it only if it carries a title; otherwise
+ * falls back to V2 /articles. Item IDs are identical across both versions, so
+ * no deadline-day switch is needed — this self-heals when figshare flips.
+ */
+function barba_figshare_record(string $id): ?array {
+	$v3 = barba_figshare_get("https://api.figshare.com/v3/items/{$id}");
+	if (is_array($v3)) {
+		$f = (isset($v3['fields']) && is_array($v3['fields'])) ? $v3['fields'] : $v3;
+		if (!empty($f['title'])) return $v3;
+	}
+	return barba_figshare_get("https://api.figshare.com/v2/articles/{$id}");
 }
 
 function barba_figshare_get(string $url): ?array {
