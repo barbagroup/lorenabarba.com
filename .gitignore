@@ -2,3 +2,4 @@
 node_modules/
 *.zip
 barba-2026/katex/
+dist/

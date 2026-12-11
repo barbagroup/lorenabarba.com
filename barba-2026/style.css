@@ -3,7 +3,7 @@ Theme Name: Barba 2026
 Theme URI: https://lorenabarba.com
 Author: Lorena A. Barba Group
 Description: Custom theme for the Barba group site. Implements the group design system (DESIGN.md v0.1): two-color discipline, Merriweather + Source Sans 3, hairline cards, square corners, masonry feed.
-Version: 1.3.2
+Version: 1.4.0
 Requires PHP: 8.1
 License: BSD-3-Clause
 Text Domain: barba
@@ -166,6 +166,13 @@ a:hover .icon { fill: var(--color-icon-hover); }
 .figs figure a { font-family: var(--font-serif); font-weight: 700; font-size: var(--text-h2); color: var(--color-ink); }
 .figs figure a:hover { color: var(--color-red); }
 .figs figcaption { font-size: var(--text-meta); color: var(--color-muted); text-transform: uppercase; letter-spacing: var(--tracking-caps); }
+
+/* Figshare single-view actions: canonical record + DOI */
+.figshare-actions { margin: 0 0 var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: baseline; }
+.figshare-view { font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-caps); font-size: var(--text-meta); }
+.figshare-doi { font-size: var(--text-meta); color: var(--color-muted); }
+.figshare-doi a { color: var(--color-muted); }
+.figshare-doi a:hover { color: var(--color-red); }
 
 /* archived tweet cards */
 .card--tweet { background: var(--color-paper); }

@@ -205,6 +205,15 @@ function barba_figshare_single(int $post_id): void {
 		. esc_html(number_format_i18n($fig['downloads'])) . '<figcaption>Downloads</figcaption></a></figure>';
 	echo '</div>';
 
+	// Explicit, discoverable link to the canonical Figshare record: previews the
+	// files in-browser (no download) and is the citable DOI home of the artifact.
+	echo '<p class="figshare-actions">';
+	echo '<a class="figshare-view" target="_blank" rel="noopener" href="' . esc_url($fig['url_public_html']) . '">View on Figshare&#8239;&#8599;</a>';
+	if (!empty($fig['doi'])) {
+		echo ' <span class="figshare-doi"><a target="_blank" rel="noopener" href="' . esc_url('https://doi.org/' . $fig['doi']) . '">doi.org/' . esc_html($fig['doi']) . '</a></span>';
+	}
+	echo '</p>';
+
 	if ($fig['description']) {
 		echo '<h3>Description</h3><div>' . wp_kses_post($fig['description']) . '</div>';
 	}
